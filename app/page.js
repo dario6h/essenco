@@ -16,12 +16,16 @@ export default function Home() {
   return (
     <main>
       {/* Home Section */}
-      <HeroSection />
+      <div id="home">
+        <HeroSection />
+      </div>
 
       {/* About Section */}
-      <AboutHeroSection />
-      <TimelineSection />
-      <WhyChooseUs />
+      <div id="about">
+        <AboutHeroSection />
+        <TimelineSection />
+        <WhyChooseUs />
+      </div>
 
       {/* Services Section */}
       <div id="services">

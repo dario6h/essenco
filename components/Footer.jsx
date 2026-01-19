@@ -45,9 +45,9 @@ export default function Footer() {
               Your trusted partner for precision, quality, and reliability.
             </p>
             <div className="space-y-3">
-              <a href="mailto:info@xyz.com" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
+              <a href="mailto:info@essenco.uk" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
                 <Mail size={18} />
-                <span>info@xyz.com</span>
+                <span>info@essenco.uk</span>
               </a>
               <a href="tel:+447818177718" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
                 <Phone size={18} />

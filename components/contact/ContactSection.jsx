@@ -18,8 +18,8 @@ const contactInfo = [
   {
     icon: Mail,
     title: 'Email',
-    value: 'info@xyz.com',
-    href: 'mailto:info@xyz.com',
+    value: 'info@essenco.uk',
+    href: 'mailto:info@essenco.uk',
     clickable: true,
   },
   {
@@ -40,12 +40,38 @@ const contactInfo = [
 
 export default function ContactSection() {
   return (
-    <section className="pt-16 lg:pt-20 pb-24 lg:pb-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="relative py-24 lg:py-32 overflow-hidden">
+      {/* Background - Same as OurProcess Section */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/contact-bg.png"
+          alt=""
+          fill
+          quality={85}
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/95 via-[#0A1628]/80 to-[#0A1628]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-transparent to-transparent opacity-50" />
+      </div>
+
+      {/* Geometric Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 border border-white/5 rounded-full" />
+        <div className="absolute bottom-1/4 right-1/3 w-64 h-64 border border-white/5 rounded-full" />
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+          className="absolute top-1/3 right-1/4 w-[500px] h-[500px] border border-white/10 rounded-full"
+        />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <SectionHeading
           label="Contact Us"
           title="Get in Touch"
           description="Have questions or need assistance? We're here to help you with your engineering needs."
+          light
         />
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -59,11 +85,11 @@ export default function ContactSection() {
               {contactInfo.map((item, index) => {
                 const content = (
                   <div className="flex flex-col items-center text-center p-6 h-full">
-                    <div className="w-14 h-14 rounded-full bg-[#C9A962]/10 flex items-center justify-center mb-4">
-                      <item.icon className="w-6 h-6 text-[#C9A962]" />
+                    <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#C9A962] to-[#A68B4B] flex items-center justify-center mb-4">
+                      <item.icon className="w-6 h-6 text-white" />
                     </div>
-                    <h4 className="font-semibold text-[#0A1628] mb-2">{item.title}</h4>
-                    <p className="text-slate-600 text-sm">{item.value}</p>
+                    <h4 className="font-semibold text-white mb-2">{item.title}</h4>
+                    <p className="text-white/70 text-sm">{item.value}</p>
                   </div>
                 );
 
@@ -77,7 +103,7 @@ export default function ContactSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-50 rounded-xl border border-slate-200 hover:border-[#C9A962]/50 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                    className="bg-white/10 backdrop-blur-sm rounded-none border border-white/10 hover:border-[#C9A962]/50 hover:shadow-lg transition-all duration-300 cursor-pointer"
                   >
                     {content}
                   </motion.a>
@@ -88,7 +114,7 @@ export default function ContactSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-50 rounded-xl border border-slate-200 hover:border-[#C9A962]/50 hover:shadow-lg transition-all duration-300"
+                    className="bg-white/10 backdrop-blur-sm rounded-none border border-white/10 hover:border-[#C9A962]/50 hover:shadow-lg transition-all duration-300"
                   >
                     {content}
                   </motion.div>
@@ -113,7 +139,7 @@ export default function ContactSection() {
                 className="object-contain"
               />
             </div>
-            <p className="text-slate-600 text-center italic text-lg max-w-md">
+            <p className="text-white/70 text-center italic text-lg max-w-md">
               Building excellence in engineering and industrial solutions across the globe
             </p>
           </motion.div>

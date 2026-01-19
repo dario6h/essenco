@@ -117,7 +117,7 @@ export default function IndustriesList() {
             >
               {/* Image */}
               <div className={`relative ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div className="relative w-full h-80 lg:h-[450px] rounded-2xl shadow-xl overflow-hidden bg-slate-200">
+                <div className="relative w-full h-72 lg:h-[380px] rounded-none shadow-xl overflow-hidden bg-slate-200">
                   <Image
                     src={industry.image}
                     alt={industry.name}
@@ -125,16 +125,16 @@ export default function IndustriesList() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-[#C9A962]/20 rounded-2xl -z-10" />
+                <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-[#C9A962]/20 rounded-none -z-10" />
 
                 {/* Stats Overlay */}
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="flex gap-4">
-                    <div className="px-6 py-4 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg">
+                    <div className="px-6 py-4 bg-white/95 backdrop-blur-sm rounded-none shadow-lg">
                       <div className="text-2xl font-bold text-[#0A1628]">{industry.stats.projects}</div>
                       <div className="text-sm text-slate-500">Projects</div>
                     </div>
-                    <div className="px-6 py-4 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg">
+                    <div className="px-6 py-4 bg-white/95 backdrop-blur-sm rounded-none shadow-lg">
                       <div className="text-2xl font-bold text-[#0A1628]">{industry.stats.countries}</div>
                       <div className="text-sm text-slate-500">Countries</div>
                     </div>
@@ -163,6 +163,14 @@ export default function IndustriesList() {
 
                 <a
                   href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const element = document.getElementById('contact');
+                    if (element) {
+                      const offsetTop = element.offsetTop - 80;
+                      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+                    }
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#0A1628] text-white rounded-full font-semibold hover:bg-[#1E3A5F] transition-colors"
                 >
                   Discuss Your Project

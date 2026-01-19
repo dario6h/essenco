@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import SectionHeading from '@/components/ui/SectionHeading';
 
@@ -32,11 +33,13 @@ export default function OurProcess() {
     <section className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background - Same as Home Section */}
       <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/images/process-bg.png)",
-          }}
+        <Image
+          src="/images/process-bg.png"
+          alt=""
+          fill
+          quality={85}
+          className="object-cover object-center"
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/95 via-[#0A1628]/80 to-[#0A1628]/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-transparent to-transparent opacity-50" />

@@ -131,17 +131,29 @@ export default function ContactSection() {
             transition={{ delay: 0.2 }}
             className="flex flex-col items-center justify-center"
           >
-            <div className="relative w-full max-w-sm h-48 mb-6">
-              <Image
-                src="/images/contact-logo.png"
-                alt="Essenco Limited"
-                fill
-                className="object-contain"
-              />
+            <div className="bg-white/10 backdrop-blur-sm border border-white/10 p-8 rounded-2xl transition-all duration-300">
+              <div className="relative w-full max-w-sm h-48 mb-3">
+                <Image
+                  src="/images/contact-logo.png"
+                  alt="Essenco Limited"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              {/* Elegant Separator */}
+              <div className="flex items-center justify-center mb-4 px-8">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C9A962]/30 to-transparent" />
+                <div className="mx-4">
+                  <div className="w-2 h-2 rounded-full bg-[#C9A962]/50 animate-pulse" />
+                </div>
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C9A962]/30 to-transparent" />
+              </div>
+
+              <p className="text-white/70 text-center italic text-lg max-w-md">
+                Building excellence in engineering and industrial solutions across the globe
+              </p>
             </div>
-            <p className="text-white/70 text-center italic text-lg max-w-md">
-              Building excellence in engineering and industrial solutions across the globe
-            </p>
           </motion.div>
         </div>
       </div>

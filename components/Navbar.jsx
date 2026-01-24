@@ -62,113 +62,124 @@ export default function Navbar() {
       {/* Desktop Navigation */}
       <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo - Outside the pill */}
-            <a
-              href="#home"
-              onClick={(e) => scrollToSection(e, "#home")}
-              className="flex items-center relative z-10"
-            >
-              <Image
-                src="/logo.png"
-                alt="Essenco Limited"
-                width={140}
-                height={50}
-                className="h-12 w-auto"
-                priority
-              />
-            </a>
+          <div className="flex items-center justify-center h-20">
+            {/* Centered Floating Pill Navigation with Logo Inside */}
+            <div className="top-4">
+              <div className="flex items-center gap-1 pl-3 pr-2 py-2 rounded-full border bg-white/80 backdrop-blur-xl border-slate-200 shadow-lg shadow-slate-900/10 transition-all duration-500">
+                {/* Logo inside the pill */}
+                <a
+                  href="#home"
+                  onClick={(e) => scrollToSection(e, "#home")}
+                  className="flex items-center mr-2 shrink-0"
+                >
+                  <Image
+                    src="/logo.png"
+                    alt="Essenco Limited"
+                    width={100}
+                    height={36}
+                    className="h-9 w-auto"
+                    priority
+                  />
+                </a>
 
-            {/* Centered Floating Pill Navigation */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-4">
-              <div
-                className={`flex items-center gap-1 px-2 py-2 rounded-full border transition-all duration-500 ${
-                  isScrolled
-                    ? "bg-white/80 backdrop-blur-xl border-slate-200 shadow-lg shadow-slate-900/10"
-                    : "bg-[#0A1628]/60 backdrop-blur-xl border-white/10"
-                }`}
-              >
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className={`relative px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
-                      activeLink === link.href
-                        ? isScrolled
+                {/* Divider */}
+                <div className="h-8 w-px bg-slate-200" />
+
+                {/* Navigation Links */}
+                <div className="flex items-center gap-1 ml-1">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => scrollToSection(e, link.href)}
+                      className={`relative px-5 py-2 text-sm font-medium rounded-full transition-all duration-300 ${
+                        activeLink === link.href
                           ? "bg-[#0A1628] text-white"
-                          : "bg-white/20 text-white"
-                        : isScrolled
-                        ? "text-slate-600 hover:text-[#0A1628] hover:bg-slate-100"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    {link.name}
-                  </a>
-                ))}
+                          : "text-slate-600 hover:text-[#0A1628] hover:bg-slate-100"
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
-
-            {/* Right side spacer to balance layout */}
-            <div className="w-[140px]" />
           </div>
         </div>
       </nav>
 
       {/* Mobile Navigation */}
       <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 px-4">
-        <div className="flex items-center justify-between h-16 mt-2">
-          {/* Logo */}
-          <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, "#home")}
-            className="flex items-center"
-          >
-            <Image
-              src="/logo.png"
-              alt="Essenco Limited"
-              width={120}
-              height={40}
-              className="h-10 w-auto"
-              priority
-            />
-          </a>
+        <div className="mt-2">
+          {/* Top Bar with Logo and Hamburger */}
+          <div className="bg-white/80 backdrop-blur-xl border border-slate-200 shadow-lg rounded-full">
+            <div className="flex items-center justify-between h-16 px-3">
+              {/* Logo */}
+              <a
+                href="#home"
+                onClick={(e) => scrollToSection(e, "#home")}
+                className="flex items-center"
+              >
+                <Image
+                  src="/logo.png"
+                  alt="Essenco Limited"
+                  width={120}
+                  height={40}
+                  className="h-10 w-auto"
+                  priority
+                />
+              </a>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2.5 rounded-full transition-all duration-300 ${
-              isScrolled
-                ? "bg-white/80 backdrop-blur-xl border border-slate-200 shadow-lg text-[#0A1628]"
-                : "bg-[#0A1628]/60 backdrop-blur-xl border border-white/10 text-white"
-            }`}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2.5 transition-all duration-300 text-[#0A1628] hover:bg-slate-100 rounded-full"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </div>
         </div>
+      </nav>
 
-        {/* Mobile Menu Dropdown */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
+      {/* Mobile Menu Panel with Backdrop */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
             <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-[#0A1628]/60 backdrop-blur-sm z-40 lg:hidden"
+            />
+
+            {/* Slide-in Menu Panel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: -10 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="mt-2 bg-[#0A1628]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+              className="fixed top-20 right-4 w-64 bg-white/95 backdrop-blur-xl shadow-2xl z-50 lg:hidden border border-slate-200 rounded-2xl"
             >
-              <div className="p-3 space-y-1">
+              {/* Menu Items */}
+              <div className="p-3 space-y-2">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className={`block px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    onClick={(e) => {
+                      scrollToSection(e, link.href);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`block px-5 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                       activeLink === link.href
-                        ? "bg-[#C9A962]/20 text-[#C9A962]"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
+                        ? "bg-[#0A1628] text-white shadow-lg"
+                        : "text-slate-700 hover:bg-slate-100 hover:text-[#0A1628]"
                     }`}
                   >
                     {link.name}
@@ -176,9 +187,9 @@ export default function Navbar() {
                 ))}
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }
